@@ -1349,3 +1349,154 @@ h3 {
     animation: none !important;
   }
 }
+
+/* Tipografía y ajustes de la referencia Figma (noviembre 2026). */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/outfit-400.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/outfit-500.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/outfit-600.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/outfit-700.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/outfit-800.ttf) format('truetype');
+}
+
+
+/* Ajustes compartidos: se conservan las reglas móviles y los componentes Quasar. */
+body, .q-btn, .q-field, .q-dialog { font-family: "Outfit", Roboto, sans-serif; }
+h1, h2, h3, .brand { font-family: "Outfit", sans-serif; font-weight: 800; }
+.gradient-text { background-image: linear-gradient(105deg, #ac8cff, #64dcef); }
+.brand { font-size: 26px; letter-spacing: -.025em; }
+.main-toolbar { min-height: 78px; padding-inline: 30px; }
+.desktop-nav .q-btn { font-size: 16px; color: #97a4bb; }
+.profile-chip { min-height: 48px; }
+.profile-chip strong { font-size: 15px; }
+.profile-chip small { background: #261a42; border: 1px solid #452570; border-radius: 15px; padding: 1px 9px; }
+.header-actions > .q-btn--round { background: #151824; border: 1px solid var(--border); border-radius: 13px; }
+.login-layout { grid-template-columns: 59% 41%; }
+.login-brand-panel { background: radial-gradient(ellipse at 37% 38%, #32206055, transparent 52%), radial-gradient(ellipse at 75% 70%, #06374744, transparent 55%), #090f1e; }
+.login-brand-content .brand-mark { width: 100px; height: 100px; border-radius: 29px; }
+.login-brand-content h1 { font-size: clamp(40px, 4vw, 58px); margin-top: 31px; }
+.brand-description { font-size: 21px; line-height: 1.6; color: #8192ae; }
+.brand-features { margin-top: 62px; gap: 30px; font-size: 18px; }
+.login-form-panel { padding: 55px 42px; }
+.login-form-content h2 { font-size: 36px; margin-bottom: 20px; }
+.intro-copy { font-size: 18px; margin-bottom: 42px; }
+.login-form-content .form-stack { gap: 28px; }
+.login-form-content .q-field__control { height: 64px; }
+.login-form-content .primary-action { height: 58px; font-size: 18px; }
+.quick-access { margin-top: 30px; background: #15142b; border-color: #292044; padding: 22px 20px; }
+.quick-access .eyebrow { font-size: 12px; font-weight: 500; }
+.quick-access .q-btn { background: #202238; font-size: 14px; }
+.auth-link { font-size: 17px; margin-top: 30px; }
+.register-card { max-width: 640px; border-radius: 18px; padding: 38px 48px; }
+.register-heading h1 { font-size: 36px; }
+.register-heading .brand-mark { width: 76px; height: 76px; }
+.role-picker .q-btn { height: 116px; font-size: 17px; }
+.figma-home .hero { min-height: 575px; padding: 45px 35px 70px; justify-content: center; background: radial-gradient(ellipse at 68% 70%, #2c1d5a55, transparent 48%), radial-gradient(ellipse at 52% 80%, #06394b55, transparent 55%), linear-gradient(120deg, #0e0822, #08121f); }
+.figma-home .hero-inner { max-width: 880px; width: 100%; }
+.figma-home .hero h1 { font-size: clamp(48px, 5.2vw, 74px); line-height: 1.1; margin: 30px 0; }
+.figma-home .hero p { font-size: 24px; line-height: 1.65; margin-bottom: 42px; }
+.figma-home .hero-tag { font-family: monospace; font-size: 13px; font-weight: 600; padding: 6px 14px; }
+.figma-home .hero-actions .q-btn { min-height: 64px; padding-inline: 30px; font-size: 19px; }
+.figma-home .hero-actions .q-btn--outline { background: #ffffff08; }
+.figma-stats { display: grid; grid-template-columns: repeat(4, 1fr); background: #0e1423; border-block: 1px solid var(--border); }
+.figma-stats > div { text-align: center; padding: 32px 18px; border-right: 1px solid var(--border); }
+.figma-stats strong { display: block; font-size: 38px; font-weight: 800; color: #aa8bff; }
+.figma-stats span { display: block; margin-top: 6px; color: #8d9ab2; font-size: 16px; }
+.home-sections { max-width: 1400px; }
+.home-sections h2 { font-size: 30px; }
+.home-categories, .upcoming-section { margin-top: 54px; }
+.category-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 23px; }
+.category-tiles .q-btn { min-height: 112px; color: #b59bff; background: #121629; }
+.category-tiles .q-btn:hover { background: #251b3e; }
+.category-tiles strong { display: block; margin-top: 12px; font-size: 16px; }
+.event-card { border-radius: 14px; }
+.event-card h3 { font-size: 19px; letter-spacing: -.02em; }
+.event-cover { height: 218px; }
+.event-meta { font-size: 15px; }
+.availability { font-size: 14px; }
+.card-bottom { border: 0; margin-top: 17px; padding-top: 8px; }
+.card-bottom strong { font-size: 25px; font-weight: 800; }
+.card-bottom .q-btn { font-size: 14px; }
+.page-heading h1, .notifications-page h1 { font-size: 42px; }
+.notifications-page { max-width: 900px; }
+.notification-card { padding: 23px 25px; border-radius: 20px; }
+.notification-title h3 { font-size: 19px; }
+.notification-content p { font-size: 18px; }
+.notification-actions { font-family: monospace; font-size: 13px; }
+.notification-card.read { opacity: .72; }
+.notification-title .q-badge { border-radius: 20px; padding: 5px 12px; }
+.management-stats .q-icon { font-size: 26px !important; }
+@media (max-width: 1100px) {
+  .brand { font-size: 22px; }
+  .login-form-panel { padding-inline: 28px; }
+  .login-form-content h2 { font-size: 29px; }
+  .brand-features { font-size: 16px; }
+  .figma-home .hero-inner { max-width: 780px; }
+  .figma-home .hero p { font-size: 21px; }
+}
+@media (max-width: 850px) {
+  .login-layout { grid-template-columns: 1fr; }
+  .login-brand-content .brand-mark { width: 64px; height: 64px; border-radius: 20px; }
+  .login-brand-content h1 { font-size: 38px; margin-top: 20px; }
+  .brand-description { font-size: 17px; }
+  .login-form-panel { padding: 36px 25px; }
+  .figma-home .hero { padding: 45px 28px; min-height: auto; }
+  .figma-home .hero h1 { font-size: 52px; }
+  .figma-home .hero p { font-size: 20px; margin-bottom: 28px; }
+  .figma-stats strong { font-size: 30px; }
+  .figma-stats span { font-size: 13px; }
+}
+@media (max-width: 540px) {
+  .brand { font-size: 19px; }
+  .main-toolbar { padding-inline: 16px; }
+  .login-form-content h2 { font-size: 29px; }
+  .intro-copy { font-size: 16px; margin-bottom: 27px; }
+  .auth-link { font-size: 15px; }
+  .register-card { padding: 28px 22px; }
+  .register-heading h1 { font-size: 32px; }
+  .role-picker .q-btn { height: 100px; font-size: 15px; }
+  .figma-home .hero { padding: 38px 22px; }
+  .figma-home .hero h1 { font-size: 42px; }
+  .figma-home .hero p { font-size: 18px; }
+  .figma-home .hero-tag { font-size: 10px; }
+  .figma-home .hero-actions .q-btn { min-height: 54px; font-size: 16px; }
+  .figma-stats { grid-template-columns: repeat(2, 1fr); }
+  .figma-stats > div { padding: 20px 12px; border-bottom: 1px solid var(--border); }
+  .figma-stats strong { font-size: 29px; }
+  .category-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .home-sections h2 { font-size: 27px; }
+  .home-categories, .upcoming-section { margin-top: 40px; }
+  .page-heading h1, .notifications-page h1 { font-size: 34px; }
+  .notification-card { padding: 18px 14px; }
+  .notification-content p { font-size: 14px; }
+  .notification-title h3 { font-size: 17px; }
+  .notification-actions { font-size: 11px; }
+}

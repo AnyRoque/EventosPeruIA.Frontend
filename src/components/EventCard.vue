@@ -26,11 +26,12 @@
       <p class="availability" :class="{ scarce: event.cupos < 20 }">
         <q-icon name="confirmation_number" />
         {{
-          event.cupos < 20
+          event.cupos <= 0 ? "Agotado" : event.cupos < 20
             ? "¡Solo " + event.cupos + " cupos!"
             : event.cupos + " cupos disponibles"
         }}
       </p>
+      <slot name="recommendation" />
       <div class="card-bottom">
         <strong>{{ formatPrice(event.precio) }}</strong
         ><q-btn
@@ -45,9 +46,10 @@
   </q-card>
 </template>
 <script setup>
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import { formatDate, formatPrice } from "../state/demo.js";
-defineProps({ event: { type: Object, required: true } });
+const props = defineProps({ event: { type: Object, required: true } });
 defineEmits(["open"]);
 const imageFailed = ref(false);
+watch(() => props.event.imagen, () => { imageFailed.value = false; });
 </script>

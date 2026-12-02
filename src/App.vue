@@ -22,7 +22,7 @@
             icon="notifications_none"
             to="/notificaciones"
             aria-label="Ver notificaciones"
-            ><q-badge v-if="unreadCount" floating color="negative">{{
+            ><q-badge v-if="session && unreadCount > 0" floating color="negative">{{
               unreadCount
             }}</q-badge></q-btn
           >
@@ -34,7 +34,9 @@
               <strong
                 >{{ session.nombre }}
                 {{ session.apellido?.slice(0, 1) }}.</strong
-              ><small>{{ session.roles?.[0] || "Usuario" }}</small>
+              ><small>{{
+                canOrganize ? "Organizador" : session.roles?.[0] || "Usuario"
+              }}</small>
             </div>
           </div>
           <q-btn
@@ -68,28 +70,37 @@
         />
       </nav>
     </q-header>
-    <q-page-container><router-view /></q-page-container>
+    <q-page-container
+      ><q-banner
+        v-if="['denegado', 'admin'].includes(route.query.acceso)"
+        class="demo-banner"
+        role="alert"
+        >{{ route.query.acceso === 'admin' ? 'Esta sección requiere una cuenta de administrador.' : 'Esta sección requiere una cuenta de organizador.' }}</q-banner
+      ><router-view
+    /></q-page-container>
     <footer class="site-footer">
-      <BrandLogo /><span>Hecho para vivir el Perú.</span
-      ><q-badge outline color="secondary"
-        >Vista de demostración · Entrega 3</q-badge
-      >
+      <BrandLogo /><span>Hecho para vivir el Perú.</span>
     </footer>
   </q-layout>
 </template>
 <script setup>
-import { computed } from "vue";
+import { computed, onBeforeUnmount } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import BrandLogo from "./components/BrandLogo.vue";
-import { session, clearSession } from "./state/session.js";
-import { unreadCount } from "./state/demo.js";
+import { session, clearSession, canOrganize, canAdminister } from "./state/session.js";
+import { unreadCount, startNotificationPolling } from "./state/notifications.js";
+const stopNotifications = startNotificationPolling();
+onBeforeUnmount(stopNotifications);
 const route = useRoute();
 const router = useRouter();
-const links = [
+const links = computed(() => [
   { to: "/inicio", label: "Inicio" },
   { to: "/explorar", label: "Explorar" },
-  { to: "/mis-eventos", label: "Mis eventos" },
-];
+  { to: "/recomendados", label: "Recomendados" },
+  ...(session.value ? [{ to: "/mis-entradas", label: "Mis entradas" }] : []),
+  ...(canOrganize.value ? [{ to: "/mis-eventos", label: "Mis eventos" }] : []),
+  ...(canAdminister.value ? [{ to: "/administracion", label: "Administración" }] : []),
+]);
 const initials = computed(
   () =>
     (session.value?.nombre?.[0] || "") + (session.value?.apellido?.[0] || ""),

@@ -7,12 +7,12 @@ export default defineConfig({
     host: "127.0.0.1",
     port: 9000,
     strictPort: true,
-    proxy: { "/api": "http://localhost:5166" },
+    proxy: { "/api": "http://localhost:5166", "/imagenes": "http://localhost:5166" },
   },
   preview: {
     host: "127.0.0.1",
     port: 9000,
     strictPort: true,
-    proxy: { "/api": "http://localhost:5166" },
+    proxy: { "/api": "http://localhost:5166", "/imagenes": "http://localhost:5166" },
   },
 });

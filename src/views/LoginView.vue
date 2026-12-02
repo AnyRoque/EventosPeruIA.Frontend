@@ -11,17 +11,17 @@
         <div class="brand-features">
           <div>
             <q-icon name="auto_awesome" color="secondary" /><span
-              >Experiencias que conectan contigo</span
+              >Recomendaciones personalizadas con IA</span
             >
           </div>
           <div>
             <q-icon name="confirmation_number" color="primary" /><span
-              >Todos tus eventos, en un solo lugar</span
+              >Entradas digitales con código QR</span
             >
           </div>
           <div>
             <q-icon name="groups" color="secondary" /><span
-              >Una comunidad que comparte tu pasión</span
+              >Asistente conversacional inteligente</span
             >
           </div>
           <div>
@@ -31,11 +31,9 @@
           </div>
         </div>
       </div>
-      <span class="brand-footnote">TU PRÓXIMA HISTORIA EMPIEZA AQUÍ</span>
     </section>
     <section class="login-form-panel">
       <div class="login-form-content">
-        <p class="eyebrow">VUELVE A CONECTAR</p>
         <h2>Bienvenido de vuelta</h2>
         <p class="muted intro-copy">Ingresa tus credenciales para continuar</p>
         <q-banner
@@ -46,11 +44,19 @@
           ><template #avatar><q-icon name="error_outline" /></template
           >{{ errorMessage }}</q-banner
         >
+        <q-banner
+          v-if="reasonMessage"
+          rounded
+          class="demo-banner q-mb-lg"
+          role="status"
+          >{{ reasonMessage }}</q-banner
+        >
         <q-form @submit="login" class="form-stack">
           <q-input
             v-model.trim="form.correo"
             outlined
             label="Correo electrónico"
+            stack-label
             placeholder="tu@email.com"
             type="email"
             autocomplete="email"
@@ -62,6 +68,8 @@
             v-model="form.password"
             outlined
             label="Contraseña"
+            stack-label
+            placeholder="••••••••"
             :type="showPassword ? 'text' : 'password'"
             autocomplete="current-password"
             :rules="[(v) => !!v || 'Ingresa tu contraseña']"
@@ -89,7 +97,7 @@
           />
         </q-form>
         <div class="quick-access">
-          <span class="eyebrow">CUENTAS DE PRUEBA</span>
+          <span class="eyebrow">ACCESO RÁPIDO (DEMO)</span>
           <div class="row q-gutter-sm q-mt-xs">
             <q-btn
               v-for="role in roles"
@@ -121,20 +129,30 @@
   </main>
 </template>
 <script setup>
-import { reactive, ref } from "vue";
-import { useRouter } from "vue-router";
+import { computed, reactive, ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import BrandLogo from "../components/BrandLogo.vue";
-import api, { getErrorMessage } from "../api/axios.js";
-import { saveSession } from "../state/session.js";
+import { getErrorMessage } from "../api/axios.js";
+import { signIn } from "../api/auth.js";
 const router = useRouter();
+const route = useRoute();
+const reasonMessage = computed(
+  () =>
+    ({
+      vencida: "Tu sesión venció. Inicia sesión nuevamente.",
+      ingresa: "Inicia sesión para continuar.",
+      conexion:
+        "No pudimos verificar tu sesión. Comprueba la conexión con el servidor.",
+    })[route.query.motivo] || "",
+);
 const form = reactive({ correo: "", password: "" });
 const loading = ref(false);
 const showPassword = ref(false);
 const errorMessage = ref("");
 const roles = [
-  { label: "Asistente", email: "asistente.demo@example.test" },
-  { label: "Organizador", email: "organizador.demo@example.test" },
-  { label: "Admin", email: "admin.demo@example.test" },
+  { label: "Asistente", email: "maria.quispe@gmail.com" },
+  { label: "Organizador", email: "carlos.mendoza@gmail.com" },
+  { label: "Admin", email: "admin@eventosperu.pe" },
 ];
 const emailRule = (v) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Ingresa un correo válido";
@@ -148,15 +166,15 @@ async function login() {
   loading.value = true;
   errorMessage.value = "";
   try {
-    const { data } = await api.post("/Usuario/login", {
-      correo: form.correo,
-      password: form.password,
-    });
-    if (!data.datos?.token || !data.datos?.correo)
-      throw new Error("Respuesta de sesión inválida");
-    saveSession(data.datos);
+    await signIn({ correo: form.correo, password: form.password });
     form.password = "";
-    await router.push("/inicio");
+    const requested = route.query.redirect;
+    const allowed = ["/inicio", "/explorar", "/notificaciones", "/mis-eventos", "/check-in", "/mis-entradas", "/recomendados", "/administracion"];
+    const destination =
+      typeof requested === "string" && (allowed.includes(requested.split("?")[0]) || /^\/compra\/[1-9]\d*$/.test(requested))
+        ? requested
+        : "/inicio";
+    await router.replace(destination);
   } catch (error) {
     errorMessage.value = getErrorMessage(error);
   } finally {
