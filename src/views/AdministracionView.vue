@@ -75,12 +75,15 @@
 </template>
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { session, canAdminister } from '../state/session.js';
 import { createModerationState } from '../state/moderation.js';
 import { allowedActions, reasonError, historyActions, historyActionLabel, historyFilterError } from '../api/moderation.js';
 import CategoriasAdmin from '../components/CategoriasAdmin.vue';
 import { formatDate } from '../state/demo.js';
-const selectedTab = ref('eventos'), categoriesBusy = ref(false);
+// Menú «Categorías» (US-02) abre directamente esa pestaña
+const route = useRoute();
+const selectedTab = ref(route.query.tab === 'categorias' ? 'categorias' : 'eventos'), categoriesBusy = ref(false);
 const model = createModerationState(), state = model.state;
 const query = ref(''), status = ref(''), target = ref(null), action = ref('suspender'), reason = ref('');
 const historyAction = ref(''), dateFrom = ref(''), dateTo = ref('');
@@ -112,6 +115,7 @@ function searchHistory() {
   state.accion = historyAction.value; state.desde = dateFrom.value; state.hasta = dateTo.value; state.page = 1; model.load();
 }
 function changeTab(kind) { if (state.busy || categoriesBusy.value || selectedTab.value === kind) return; target.value = null; selectedTab.value = kind; if (kind === 'categorias') return; state.kind = kind; clearDrafts(); model.reset(); }
+watch(() => route.query.tab, t => changeTab(t === 'categorias' ? 'categorias' : 'eventos'));
 function search() { if (state.busy) return; state.buscar = query.value || ''; state.estado = status.value; state.page = 1; model.load(); }
 function clearFilters() { clearDrafts(); model.reset(); }
 function changePage(page) { state.page = page; model.load(); }

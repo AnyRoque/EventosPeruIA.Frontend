@@ -14,6 +14,21 @@
             :to="item.to"
             :class="{ 'nav-active': route.path === item.to }"
           />
+          <!-- US-02: opciones según el rol -->
+          <q-btn-dropdown
+            v-for="grupo in grupos"
+            :key="grupo.titulo"
+            flat
+            no-caps
+            :label="grupo.titulo"
+          >
+            <q-list style="min-width: 210px">
+              <q-item v-for="item in grupo.items" :key="item.label" v-close-popup clickable :to="item.to">
+                <q-item-section avatar><q-icon :name="item.icon" color="secondary" /></q-item-section>
+                <q-item-section>{{ item.label }}</q-item-section>
+              </q-item>
+            </q-list>
+          </q-btn-dropdown>
         </nav>
         <div class="header-actions">
           <q-btn
@@ -26,7 +41,7 @@
               unreadCount
             }}</q-badge></q-btn
           >
-          <div v-if="session" class="profile-chip">
+          <router-link v-if="session" to="/perfil" class="profile-chip" title="Mi perfil">
             <q-avatar size="35px" class="avatar-gradient">{{
               initials
             }}</q-avatar>
@@ -38,7 +53,7 @@
                 canOrganize ? "Organizador" : session.roles?.[0] || "Usuario"
               }}</small>
             </div>
-          </div>
+          </router-link>
           <q-btn
             v-if="session"
             flat
@@ -60,8 +75,8 @@
       </q-toolbar>
       <nav class="mobile-nav" aria-label="Navegación móvil">
         <q-btn
-          v-for="item in links"
-          :key="item.to"
+          v-for="item in linksMovil"
+          :key="item.label"
           flat
           no-caps
           :label="item.label"
@@ -75,7 +90,7 @@
         v-if="['denegado', 'admin'].includes(route.query.acceso)"
         class="demo-banner"
         role="alert"
-        >{{ route.query.acceso === 'admin' ? 'Esta sección requiere una cuenta de administrador.' : 'Esta sección requiere una cuenta de organizador.' }}</q-banner
+        >No tienes permiso para acceder a esta sección.</q-banner
       ><router-view
     /></q-page-container>
     <PeruIAChat />
@@ -97,12 +112,40 @@ const route = useRoute();
 const router = useRouter();
 const links = computed(() => [
   { to: "/inicio", label: "Inicio" },
-  { to: "/explorar", label: "Explorar" },
-  { to: "/recomendados", label: "Recomendados" },
-  ...(session.value ? [{ to: "/mis-entradas", label: "Mis entradas" }] : []),
-  ...(canOrganize.value ? [{ to: "/mis-eventos", label: "Mis eventos" }] : []),
-  ...(canAdminister.value ? [{ to: "/administracion", label: "Administración" }] : []),
+  { to: "/explorar", label: "Buscar eventos" },
+  ...(session.value
+    ? [
+        { to: "/recomendados", label: "Recomendados" },
+        { to: "/mis-entradas", label: "Mis entradas" },
+        { to: "/notificaciones", label: "Notificaciones" },
+      ]
+    : []),
 ]);
+// US-02: menú del organizador y del administrador
+const grupos = computed(() => [
+  ...(canOrganize.value
+    ? [{
+        titulo: "Organizador",
+        items: [
+          { to: "/mis-eventos", label: "Mis eventos", icon: "event_note" },
+          { to: { path: "/mis-eventos", query: { nuevo: "1" } }, label: "Crear evento", icon: "add_circle" },
+          { to: "/check-in", label: "Check-in", icon: "qr_code_scanner" },
+          { to: "/reportes", label: "Reportes", icon: "bar_chart" },
+        ],
+      }]
+    : []),
+  ...(canAdminister.value
+    ? [{
+        titulo: "Administración",
+        items: [
+          { to: "/administracion", label: "Moderación", icon: "gavel" },
+          { to: { path: "/administracion", query: { tab: "categorias" } }, label: "Categorías", icon: "category" },
+        ],
+      }]
+    : []),
+]);
+// En celular todas las opciones van en la barra deslizable
+const linksMovil = computed(() => [...links.value, ...grupos.value.flatMap((g) => g.items), ...(session.value ? [{ to: "/perfil", label: "Mi perfil" }] : [])]);
 const initials = computed(
   () =>
     (session.value?.nombre?.[0] || "") + (session.value?.apellido?.[0] || ""),

@@ -20,7 +20,7 @@ import AdministracionView from "./views/AdministracionView.vue";
 const router = createRouter({
   history: createWebHashHistory(),
   routes: [
-    { path: "/", redirect: "/login" },
+    { path: "/", redirect: "/inicio" },
     {
       path: "/login",
       component: LoginView,
@@ -52,6 +52,7 @@ const router = createRouter({
     { path: "/compra/:id", component: CompraView, meta: { title: "Comprar entradas", requiresAuth: true } },
     { path: "/mis-entradas", component: MisEntradasView, meta: { title: "Mis entradas", requiresAuth: true } },
     { path: "/recomendados", component: RecomendadosView, meta: { title: "Recomendados", requiresAuth: true } },
+    { path: "/perfil", component: () => import("./views/PerfilView.vue"), meta: { title: "Mi perfil", requiresAuth: true } },
     { path: "/administracion", component: AdministracionView, meta: { title: "Administración", requiresAuth: true, admin: true } },
     { path: "/:pathMatch(.*)*", redirect: "/inicio" },
   ],

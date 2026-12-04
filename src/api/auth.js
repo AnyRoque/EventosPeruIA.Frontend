@@ -47,3 +47,16 @@ export async function registerAccount(payload) {
     throw new Error("El servidor no confirmó la creación de la cuenta.");
   return response.data;
 }
+
+// US-01: un comprador activa «Quiero publicar eventos» desde su perfil, sin crear otra cuenta.
+// La API devuelve un token nuevo que ya incluye el rol Organizador.
+export async function getProfile(signal) {
+  const { data } = await api.get("/Usuario/perfil", { signal });
+  return data.datos;
+}
+export async function activateOrganizer(nombreOrganizador) {
+  const { data } = await api.post("/Usuario/activar-organizador", { nombreOrganizador });
+  saveSession(data.datos);
+  await verifySession();
+  return data.mensaje;
+}
