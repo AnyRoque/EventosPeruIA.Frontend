@@ -47,6 +47,7 @@ const router = createRouter({
       component: EventosOrganizadorView,
       meta: { title: "Mis eventos", requiresAuth: true, organizer: true },
     },
+    { path: "/reportes", component: () => import("./views/ReportesView.vue"), meta: { title: "Reportes de ventas", requiresAuth: true, organizer: true } },
     { path: "/check-in", component: () => import("./views/CheckInView.vue"), meta: { title: "Control de ingreso", requiresAuth: true, organizer: true } },
     { path: "/compra/:id", component: CompraView, meta: { title: "Comprar entradas", requiresAuth: true } },
     { path: "/mis-entradas", component: MisEntradasView, meta: { title: "Mis entradas", requiresAuth: true } },

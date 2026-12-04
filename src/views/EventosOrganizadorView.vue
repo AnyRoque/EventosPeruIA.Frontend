@@ -2,7 +2,7 @@
   <q-page class="page-content">
     <div class="section-heading">
       <div><p class="eyebrow">PANEL DEL ORGANIZADOR</p><h1>Mis eventos</h1><p class="muted">Gestiona los eventos de tu cuenta.</p></div>
-      <div class="row q-gutter-sm"><q-btn outline no-caps color="secondary" icon="qr_code_scanner" label="Control de ingreso" to="/check-in" :disable="publishing !== null" /><q-btn unelevated no-caps color="primary" icon="add" label="Crear evento" :disable="publishing !== null" @click="openForm()" /></div>
+      <div class="row q-gutter-sm"><q-btn outline no-caps color="secondary" icon="qr_code_scanner" label="Control de ingreso" to="/check-in" :disable="publishing !== null" /> <q-btn outline no-caps color="secondary" icon="bar_chart" label="Reportes de ventas" to="/reportes" :disable="publishing !== null" /> <q-btn unelevated no-caps color="primary" icon="add" label="Crear evento" :disable="publishing !== null" @click="openForm()" /></div>
     </div>
     <div class="management-stats">
       <q-card v-for="stat in stats" :key="stat.label" flat bordered><q-card-section><q-icon :name="stat.icon" color="secondary" size="26px" /><strong>{{ loading || error ? '—' : stat.value }}</strong><span>{{ stat.label }}</span></q-card-section></q-card>

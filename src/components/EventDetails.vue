@@ -31,14 +31,8 @@
           <q-btn v-if="displayed.puedeComprar" color="primary" unelevated no-caps icon="confirmation_number" :label="session ? 'Comprar entradas' : 'Iniciar sesión para comprar'" :to="'/compra/' + displayed.id" />
           <q-btn v-if="displayed.misEntradas > 0" flat no-caps color="secondary" label="Ver mis entradas" to="/mis-entradas" />
           <q-btn class="q-mt-md" flat no-caps color="secondary" icon="refresh" label="Actualizar detalle y cupos" @click="loadDetail(true)" />
-          <section v-if="displayed.totalResenas > 0" class="q-mt-lg">
-            <h3>Opiniones · {{ displayed.promedioCalificacion }}/5</h3>
-            <p class="muted">{{ displayed.totalResenas }} reseña(s)</p>
-            <article v-for="(review, index) in displayed.resenas" :key="index" class="review-item">
-              <strong>{{ review.usuario }} · {{ review.calificacion }}/5</strong>
-              <p>{{ review.comentario }}</p><small class="muted">{{ formatDate(review.fechaPublicacion) }}</small>
-            </article>
-          </section>
+          <!-- US-12: opiniones, calificar, editar y eliminar la propia reseña -->
+          <ResenasEvento :evento="displayed" />
         </template>
         <q-banner v-else rounded class="demo-banner">Evento de ejemplo. La compra de entradas no está habilitada todavía.</q-banner>
       </q-card-section>
@@ -52,6 +46,7 @@ import { formatDate, formatPrice } from "../state/demo.js";
 import { getEventDetail, getEventAvailability } from "../api/events.js";
 import { getErrorMessage } from "../api/axios.js";
 import { session } from "../state/session.js";
+import ResenasEvento from "./ResenasEvento.vue";
 const props = defineProps({ event: Object, eventId: [String, Number, Array] });
 defineEmits(["close"]);
 const isRemote = computed(() => props.eventId !== undefined && props.eventId !== null);
@@ -91,5 +86,4 @@ onBeforeUnmount(() => controller?.abort());
 <style scoped>
 .detail-image { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; }
 .detail-description { white-space: pre-line; overflow-wrap: anywhere; }
-.review-item { border-top: 1px solid var(--border); padding: 16px 0; overflow-wrap: anywhere; }
 </style>
