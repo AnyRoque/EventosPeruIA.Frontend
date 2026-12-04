@@ -39,7 +39,7 @@
             <p v-else>Este evento es gratuito. No necesitas datos de tarjeta.</p>
             <q-checkbox v-model="confirmed" :disable="busy" :label="`Confirmo ${quantity} entrada(s) por ${formatPrice(price * (Number(quantity) || 0))}`" />
             <q-btn v-if="rejected" outline no-caps label="Iniciar otro intento" @click="restart" />
-            <q-btn v-else type="submit" color="primary" unelevated no-caps :loading="busy" :disable="!confirmed || (!event.puedeComprar && !attempt)" :label="attempt ? 'Reintentar la misma compra' : price > 0 ? 'Confirmar compra simulada' : 'Confirmar entradas gratuitas'" />
+            <q-btn v-else type="submit" color="primary" unelevated no-caps :disable="busy || !confirmed || (!event.puedeComprar && !attempt)" :label="busy ? 'Procesando...' : attempt ? 'Reintentar la misma compra' : price > 0 ? 'Confirmar compra simulada' : 'Confirmar entradas gratuitas'" />
           </q-form>
         </q-card-section>
       </q-card>

@@ -9,8 +9,8 @@
         <q-spinner color="primary" size="42px" /><p>Cargando evento…</p>
       </q-card-section>
       <q-card-section v-else-if="error" role="alert">
-        <h2>No pudimos mostrar el evento</h2><p class="muted">{{ error }}</p>
-        <q-btn color="primary" no-caps label="Reintentar" @click="loadDetail" />
+        <h2>Este evento no está disponible</h2><p class="muted">{{ error }}</p>
+        <div class="row q-gutter-sm"><q-btn color="primary" no-caps label="Volver a la búsqueda" @click="$emit('close')" /><q-btn flat no-caps label="Reintentar" @click="loadDetail" /></div>
       </q-card-section>
       <q-card-section v-else-if="displayed">
         <img v-if="displayed.imagen && !imageFailed" :src="displayed.imagen" alt="" class="detail-image" @error="imageFailed = true" />

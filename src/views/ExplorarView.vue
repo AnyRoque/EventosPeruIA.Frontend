@@ -55,7 +55,7 @@
       </div>
       <div v-else class="empty-state">
         <q-icon name="search_off" size="56px" color="secondary" />
-        <h2>No encontramos eventos</h2>
+        <h2>No se encontraron eventos con los filtros seleccionados</h2>
         <p class="muted">Prueba con otro nombre, categoría, lugar o fecha.</p>
         <q-btn no-caps color="primary" label="Limpiar filtros" @click="reset" />
       </div>
