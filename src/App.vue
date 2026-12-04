@@ -78,6 +78,7 @@
         >{{ route.query.acceso === 'admin' ? 'Esta sección requiere una cuenta de administrador.' : 'Esta sección requiere una cuenta de organizador.' }}</q-banner
       ><router-view
     /></q-page-container>
+    <PeruIAChat />
     <footer class="site-footer">
       <BrandLogo /><span>Hecho para vivir el Perú.</span>
     </footer>
@@ -87,6 +88,7 @@
 import { computed, onBeforeUnmount } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import BrandLogo from "./components/BrandLogo.vue";
+import PeruIAChat from "./components/peruia/PeruIAChat.vue";
 import { session, clearSession, canOrganize, canAdminister } from "./state/session.js";
 import { unreadCount, startNotificationPolling } from "./state/notifications.js";
 const stopNotifications = startNotificationPolling();

@@ -173,3 +173,11 @@ GET /api/Notificacion?soloNoLeidas=false&pagina=1 devuelve lista paginada (20 po
 PATCH /api/Notificacion/{id}/leer marca un aviso; PATCH /api/Notificacion/leer-todas marca todos los del usuario, no solo la página visible. Ver evento marca primero si estaba pendiente y solo navega al confirmar el servidor. Un fallo no simula una lectura exitosa. Hay filtro Solo pendientes, paginación y reintentos. Un contador fallido se oculta hasta recuperarlo, no se sustituye por cero.
 
 Pruebas: node --test tests/notifications.test.mjs tests/notifications.integration.mjs. GET reales con María y Lucía; PATCH y carreras de sesión con transporte simulado. No se marcan notificaciones reales ni se crean datos. Para revisión sin cambios abre la pantalla, filtra y recarga; pulsar Marcar o Ver evento sí puede modificar el estado de lectura.
+
+## Asistente PeruIA integrado
+
+Se conserva el componente de fix/axios-timeout (b96a87e): botón flotante, diálogo, sugerencias, historial y tarjetas. Visible en el layout principal, también para visitantes; login y registro conservan su layout independiente. Adaptado a los colores actuales, Axios compartido y detalle /explorar?evento=ID. No importa el Quasar CLI, Pinia ni la sesión de esa otra rama.
+
+POST /api/PeruIA/chat envía mensaje (hasta 500 caracteres) e historial (últimos 10 mensajes válidos, sin saludo ni errores). Timeout de 60 segundos solo para esta llamada; los demás mantienen 15 segundos. El endpoint es público: skipAuth evita que un token vencido impida consultar. No se persiste el historial; cambiar cuenta/token, reiniciar o desmontar cancela/descarta la respuesta anterior. Se bloquean sugerencias y envíos simultáneos. Cerrar el diálogo permite que la respuesta termine en la misma conversación. El texto recibido se escapa antes de mostrar HTML; las tarjetas usan interpolación de Vue. Los errores y disponible=false ofrecen el buscador local.
+
+Pruebas aisladas: node --test tests/peruia.test.mjs. Prueba visual sin IA/BD: npm.cmd run build y node tests/peruia.preview.mjs; abrir http://127.0.0.1:9022/#/inicio. El simulador devuelve eventos identificados como simulación y no redirige llamadas al backend. La integración no cambia el RAG del backend: éste consulta eventos/FAQ y arma contexto para la IA. Las respuestas del proveedor real quedan pendientes de prueba.
