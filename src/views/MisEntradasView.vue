@@ -32,6 +32,7 @@
               <div v-if="ticket.montoDevuelto !== null && ticket.montoDevuelto !== undefined">Reembolso: {{ formatPrice(ticket.montoDevuelto) }}</div>
             </q-banner>
             <div class="ticket-bottom"><strong>{{ formatPrice(ticket.precioPagado) }}</strong><div class="row q-gutter-sm">
+              <q-btn v-if="ticket.estado === 'Utilizada' && !ticket.eventoCancelado" color="secondary" outline no-caps icon="star" label="Calificar" :to="{ path: '/explorar', query: { evento: ticket.idEvento } }" />
               <q-btn v-if="ticketStatus(ticket).qr" color="primary" unelevated no-caps icon="qr_code_2" label="Ver QR" @click="selected = ticket" />
               <q-btn outline no-caps icon="download" label="PDF" :aria-label="`Descargar PDF de entrada ${ticket.numeroEntrada} de ${ticket.evento}`" :loading="downloading === ticket.idEntrada" :disable="!!downloading" @click="download(ticket)" />
             </div></div>
