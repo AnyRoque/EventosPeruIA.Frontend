@@ -1500,3 +1500,12 @@ h1, h2, h3, .brand { font-family: "Outfit", sans-serif; font-weight: 800; }
   .notification-title h3 { font-size: 17px; }
   .notification-actions { font-size: 11px; }
 }
+
+/* Menú por rol (US-02) */
+a.profile-chip { color: inherit; text-decoration: none; cursor: pointer; }
+a.profile-chip:hover { border-color: var(--q-secondary, #19c3b2); }
+@media (max-width: 1024px) {
+  .mobile-nav { justify-content: flex-start; overflow-x: auto; white-space: nowrap; scrollbar-width: thin; }
+  .mobile-nav .q-btn { flex: 0 0 auto; }
+}
+.desktop-nav .q-btn { white-space: nowrap; }

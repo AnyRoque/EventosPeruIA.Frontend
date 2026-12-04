@@ -70,7 +70,7 @@
           </div>
         </div>
         <q-chat-message v-if="enviando" bg-color="blue-grey-10" role="status" aria-label="PeruIA está respondiendo">
-          <q-spinner-dots size="2rem" />
+          <span class="row items-center no-wrap">Escribiendo... <q-spinner-dots size="1.6rem" class="q-ml-sm" /></span>
         </q-chat-message>
       </q-scroll-area>
 

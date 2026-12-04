@@ -73,11 +73,17 @@ async function load() {
   } catch (err) { if (!current.signal.aborted) loadError.value = getErrorMessage(err); }
   finally { if (!current.signal.aborted) loading.value = false; }
 }
+function confirmCapacity(anterior, nuevo) {
+  return new Promise(resolve => $q.dialog({ title: 'Cambiar aforo', message: `¿Deseas cambiar el aforo de ${anterior} a ${nuevo}?`, persistent: true, cancel: { label: 'Volver' }, ok: { label: 'Cambiar aforo', color: 'primary' } }).onOk(() => resolve(true)).onCancel(() => resolve(false)));
+}
 function confirmSchedule(message) {
   return new Promise(resolve => $q.dialog({ title: 'Confirmar cambio de programación', message: message.replace(/Vuelve a enviar.*$/s, '¿Deseas guardar estos cambios y notificar a los compradores?'), persistent: true, cancel: {label:'Volver'}, ok: {label:'Confirmar cambios',color:'primary'} }).onOk(() => resolve(true)).onCancel(() => resolve(false)));
 }
 async function save() {
   if (busy.value) return;
+  // US-10: confirmar antes de reducir el aforo
+  const anterior = props.event?.aforoMaximo, nuevo = Number(form.aforoMaximo);
+  if (anterior && nuevo < anterior && !await confirmCapacity(anterior, nuevo)) return;
   busy.value = true; error.value = ''; fieldErrors.value = [];
   const payload = eventPayload(form);
   try {
