@@ -13,7 +13,8 @@
           <p class="muted">El evento dejará de aparecer en el catálogo. El servidor anulará las entradas, registrará las devoluciones y notificará a los compradores. Esta acción no se puede deshacer desde el panel.</p>
           <q-form class="form-stack" @submit="cancel">
             <q-input v-model="reason" outlined type="textarea" label="Motivo de cancelación" maxlength="500" counter :disable="busy" :rules="[v => textLength(v, 20, 500)]" />
-            <div class="dialog-actions"><q-btn flat no-caps label="Volver" :disable="busy" @click="$emit('close')" /><q-btn type="submit" no-caps unelevated color="negative" label="Confirmar cancelación" :loading="busy" /></div>
+            <q-checkbox v-model="understood" :disable="busy" label="Entiendo que esta acción no se puede deshacer" />
+            <div class="dialog-actions"><q-btn flat no-caps label="Volver" :disable="busy" @click="$emit('close')" /><q-btn type="submit" no-caps unelevated color="negative" label="Confirmar cancelación" :loading="busy" :disable="!understood || textLength(reason, 20, 500) !== true" /></div>
           </q-form>
         </template>
       </q-card-section>
@@ -28,7 +29,7 @@ import { formatPrice } from '../state/demo.js';
 import { textLength } from '../utils/organizer.js';
 const props = defineProps({ event: {type: Object, required: true} });
 const emit = defineEmits(['close', 'cancelled']);
-const summary = ref(null), reason = ref(''), loading = ref(true), busy = ref(false), error = ref('');
+const summary = ref(null), reason = ref(''), understood = ref(false), loading = ref(true), busy = ref(false), error = ref('');
 let controller;
 async function load() {
   controller?.abort(); const current = controller = new AbortController(); loading.value = true; error.value = '';
@@ -37,7 +38,7 @@ async function load() {
   finally { if (!current.signal.aborted) loading.value = false; }
 }
 async function cancel() {
-  if (busy.value || !summary.value) return;
+  if (busy.value || !summary.value || !understood.value) return;
   busy.value = true; error.value = '';
   try { const result = await cancelEvent(props.event.idEvento, reason.value.trim()); emit('cancelled', result.mensaje || 'Evento cancelado.'); }
   catch (err) { error.value = getErrorMessage(err); }

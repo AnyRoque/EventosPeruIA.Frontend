@@ -19,7 +19,9 @@
         <div class="management-info">
           <div class="row items-center q-gutter-sm"><h2>{{ event.nombre }}</h2><q-badge outline :color="event.estado === 'Publicado' ? 'positive' : event.estado === 'Borrador' ? 'warning' : 'negative'">{{ event.estado }}</q-badge></div>
           <p class="muted">{{ formatDate(event.fechaHoraInicio) }} · {{ event.fechaHoraInicio.slice(11,16) }}</p>
-          <small class="muted">{{ event.entradasVendidas }} entradas vendidas · Aforo: {{ event.aforoMaximo }}</small>
+          <!-- US-10: aforo, vendidas, disponibles y % de ocupación (se actualiza solo) -->
+          <small class="muted">Aforo {{ event.aforoMaximo }} · Vendidas {{ event.entradasVendidas }} · Disponibles {{ event.estado === 'Cancelado' ? 0 : Math.max(0, event.aforoMaximo - event.entradasVendidas) }} · {{ ocupacion(event) }}% ocupado</small>
+          <q-linear-progress :value="ocupacion(event) / 100" rounded size="8px" :color="ocupacion(event) >= 100 ? 'negative' : 'secondary'" class="q-mt-xs" style="max-width: 360px" />
         </div>
         <div class="management-actions">
           <q-btn flat no-caps label="Ver" :disable="event.estado === 'Suspendido' || publishing !== null" :to="{path:'/explorar',query:{evento:String(event.idEvento)}}" />
@@ -38,6 +40,7 @@
 </template>
 <script setup>
 import { computed, onBeforeUnmount, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import { useQuasar } from 'quasar';
 import { getMyEvents, publishEvent } from '../api/organizer.js';
 import { getErrorMessage } from '../api/axios.js';
@@ -62,7 +65,13 @@ function publish(event){
     .onCancel(()=>{publishing.value=null;})
     .onOk(async()=>{try{const result=await publishEvent(event.idEvento);$q.notify({type:'positive',message:result.mensaje||'Evento publicado.'});await load();}catch(err){$q.notify({type:'negative',message:getErrorMessage(err)});}finally{publishing.value=null;}});
 }
-onBeforeUnmount(()=>controller?.abort());load();
+const ocupacion=e=>e.aforoMaximo>0?Math.min(100,Math.round(e.entradasVendidas*100/e.aforoMaximo)):0;
+// US-10: los cupos se actualizan sin recargar la página
+async function refrescar(){if(loading.value||publishing.value!==null||formOpen.value||cancelTarget.value)return;try{events.value=await getMyEvents();}catch{/* se reintenta en el siguiente ciclo */}}
+const temporizador=setInterval(refrescar,15000);
+onBeforeUnmount(()=>{controller?.abort();clearInterval(temporizador);});load();
+// Menú «Crear evento» (US-02): abre el formulario directamente
+if(useRoute().query.nuevo)openForm();
 </script>
 <style scoped>
 .management-actions{flex-wrap:wrap;justify-content:flex-end;max-width:430px;}
