@@ -2,8 +2,7 @@
   <main class="login-layout">
     <section class="login-brand-panel">
       <div class="login-brand-content">
-        <BrandLogo compact />
-        <h1 class="gradient-text">EventosPeruIA</h1>
+        <h1 class="login-logo"><img src="/images/logo.png" alt="EventosPeruIA" /></h1>
         <p class="brand-description">
           Descubre, conecta y vive los mejores<br class="desktop-only" />
           eventos del Perú con el poder de la IA.
@@ -131,7 +130,6 @@
 <script setup>
 import { computed, reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import BrandLogo from "../components/BrandLogo.vue";
 import { getErrorMessage } from "../api/axios.js";
 import { signIn } from "../api/auth.js";
 const router = useRouter();
