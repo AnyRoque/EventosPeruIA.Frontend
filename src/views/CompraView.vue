@@ -132,6 +132,6 @@ onBeforeUnmount(() => { disposed = true; controller?.abort(); clearPayment(); })
 .checkout-card { background: #101626; border-color: var(--border); border-radius: 20px; }
 .q-card__section { padding: 28px; } h2 { font-size: 25px; }
 .order-total { border-top: 1px solid var(--border); margin-top: 26px; padding-top: 24px; display: flex; justify-content: space-between; font-size: 24px; }
-.order-total strong { color: #b59bff; } a { color: #58d8ed; }
+.order-total strong { color: #ff9bd0; } a { color: #edbb58; }
 @media(max-width: 760px) { .checkout-grid { grid-template-columns: 1fr; } .q-card__section { padding: 22px; } }
 </style>

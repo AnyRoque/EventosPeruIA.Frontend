@@ -2,15 +2,15 @@
 :root {
   font-family: Roboto, Arial, sans-serif;
   color: #e9ecf7;
-  background: #080c18;
+  background: #01081c;
   font-synthesis: none;
   --surface: #101626;
   --border: rgba(174, 187, 215, 0.14);
   --muted: #94a3bc;
-  --lavender: #b399ff;
+  --lavender: #ff99cf;
 }
 body.body--dark {
-  background: #080c18;
+  background: #01081c;
   color: #e9ecf7;
 }
 * {
@@ -21,7 +21,7 @@ a {
   text-decoration: none;
 }
 a:hover {
-  color: #67e0ef;
+  color: #efc267;
 }
 button,
 a,
@@ -30,7 +30,7 @@ input {
 }
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #58d8ed;
+  outline: 2px solid #edbb58;
   outline-offset: 4px;
 }
 h1,
@@ -64,7 +64,7 @@ h3 {
   color: var(--muted);
 }
 .gradient-text {
-  background: linear-gradient(105deg, #ac8cff 10%, #68dcef 95%);
+  background: linear-gradient(105deg, #ff028e 0%, #fb3c4d 55%, #ffad00 100%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -88,7 +88,7 @@ h3 {
   border-color: var(--border);
 }
 .q-btn.bg-primary {
-  background: linear-gradient(105deg, #8539ed, #7024d7) !important;
+  background: linear-gradient(105deg, #ff028e, #fb3c4d) !important;
 }
 .q-field--outlined .q-field__control {
   border-radius: 12px;
@@ -126,18 +126,18 @@ h3 {
   place-items: center;
   width: 45px;
   height: 45px;
-  color: #f0eaff;
-  background: linear-gradient(135deg, #8035ef, #06b7ce);
+  color: #ffeaf5;
+  background: linear-gradient(135deg, #ff028e, #fb3c4d 55%, #ffad00);
   border-radius: 14px;
   font-size: 30px;
   line-height: 1;
 }
 .avatar-gradient {
-  background: linear-gradient(135deg, #8035ef, #06b7ce);
+  background: linear-gradient(135deg, #ff028e, #fb3c4d 55%, #ffad00);
   font-weight: 600;
 }
 .app-header {
-  background: rgba(8, 12, 24, 0.97);
+  background: rgba(1, 8, 28, 0.97);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(16px);
 }
@@ -155,9 +155,9 @@ h3 {
   color: var(--muted);
 }
 .nav-active {
-  color: #c5b3ff !important;
-  background: #16112c !important;
-  border: 1px solid #382359;
+  color: #ffb3dc !important;
+  background: #2c111f !important;
+  border: 1px solid #592340;
 }
 .header-actions {
   display: flex;
@@ -222,8 +222,8 @@ h3 {
   justify-content: center;
   padding: 70px 30px;
   background:
-    radial-gradient(ellipse at 35% 40%, #1f173c90, transparent 56%),
-    radial-gradient(ellipse at 80% 70%, #08334155, transparent 54%), #080e1d;
+    radial-gradient(ellipse at 35% 40%, #3c172b90, transparent 56%),
+    radial-gradient(ellipse at 80% 70%, #412e0855, transparent 54%), #01081c;
   border-right: 1px solid var(--border);
 }
 .login-brand-content {
@@ -235,7 +235,7 @@ h3 {
   height: 92px;
   font-size: 58px;
   border-radius: 28px;
-  box-shadow: 0 0 90px #6f37d333;
+  box-shadow: 0 0 90px #d3378a33;
 }
 .login-brand-content h1 {
   font-size: clamp(35px, 4.2vw, 59px);
@@ -301,8 +301,8 @@ h3 {
 }
 .quick-access {
   margin-top: 28px;
-  background: #18132d88;
-  border: 1px solid #35254e70;
+  background: #2d132188;
+  border: 1px solid #4e253b70;
   border-radius: 15px;
   padding: 20px;
 }
@@ -345,7 +345,7 @@ h3 {
 }
 .register-layout {
   min-height: 100vh;
-  background: radial-gradient(ellipse at 50% 15%, #2c185a44, transparent 65%);
+  background: radial-gradient(ellipse at 50% 15%, #5a183b44, transparent 65%);
   padding: 34px 24px 65px;
 }
 .register-back {
@@ -397,11 +397,11 @@ h3 {
   background: #ffffff02;
 }
 .role-picker .q-btn.selected {
-  color: #c7b4ff;
-  background: #7024d71a;
+  color: #ffb4dc;
+  background: #d724831a;
 }
 .role-picker .selected:before {
-  border: 2px solid #8d49ff;
+  border: 2px solid #ff49aa;
 }
 .role-picker strong {
   display: block;
@@ -432,9 +432,9 @@ h3 {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 65% 90%, #0b3d4938, transparent 50%),
-    radial-gradient(ellipse at 80% 35%, #45228b38, transparent 46%),
-    linear-gradient(115deg, #100a25, #081321);
+    radial-gradient(ellipse at 65% 90%, #49340b38, transparent 50%),
+    radial-gradient(ellipse at 80% 35%, #8b225a38, transparent 46%),
+    linear-gradient(115deg, #250a18, #081321);
   padding: 76px 7vw 65px;
   min-height: 580px;
   display: flex;
@@ -449,9 +449,9 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: #66e1f0;
-  background: #072a3d;
-  border: 1px solid #11516a;
+  color: #f0c266;
+  background: #3d2b07;
+  border: 1px solid #6a4c11;
   padding: 7px 15px;
   border-radius: 30px;
   font-size: 12px;
@@ -501,7 +501,7 @@ h3 {
   top: 90px;
   width: 350px;
   height: 350px;
-  border: 1px solid #7e4eda35;
+  border: 1px solid #da4e9935;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -511,13 +511,13 @@ h3 {
   content: "";
   position: absolute;
   inset: 35px;
-  border: 1px dashed #5cd5e52c;
+  border: 1px dashed #e5b75c2c;
   border-radius: 50%;
 }
 .orbit-inner {
   font-size: 155px;
-  color: #9783f2;
-  text-shadow: 0 0 85px #7537cb70;
+  color: #f283be;
+  text-shadow: 0 0 85px #cb378670;
   transform: rotate(12deg);
 }
 .orbit-label {
@@ -559,7 +559,7 @@ h3 {
 .category-strip .q-icon {
   grid-row: span 2;
   align-self: center;
-  color: #af94ff;
+  color: #ff94cd;
   font-size: 28px;
 }
 .category-strip span {
@@ -584,7 +584,7 @@ h3 {
 }
 .event-card:hover {
   transform: translateY(-4px);
-  border-color: #7245af;
+  border-color: #af457e;
 }
 .event-card .q-card__section {
   padding: 22px;
@@ -594,8 +594,8 @@ h3 {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 70% 30%, #ac62bd 0, transparent 45%),
-    linear-gradient(135deg, #224675, #281948);
+    radial-gradient(circle at 70% 30%, #bd6293 0, transparent 45%),
+    linear-gradient(135deg, #224675, #481932);
   display: grid;
   place-items: center;
 }
@@ -615,11 +615,11 @@ h3 {
 .cover-6 {
   background:
     repeating-linear-gradient(135deg, transparent 0 22px, #ffffff08 22px 23px),
-    linear-gradient(120deg, #392466, #16474b);
+    linear-gradient(120deg, #662447, #4b3916);
 }
 .poster-icon {
   font-size: 100px;
-  color: #bda8ff;
+  color: #ffa8d6;
   transform: rotate(-12deg);
 }
 .category-badge {
@@ -627,9 +627,9 @@ h3 {
   top: 16px;
   left: 16px;
   z-index: 1;
-  border: 1px solid #9a6ce650;
-  background: #21183be6;
-  color: #d3bcff;
+  border: 1px solid #e66cad50;
+  background: #3b182be6;
+  color: #ffbce0;
   padding: 6px 11px;
   border-radius: 24px;
   font-size: 11px;
@@ -652,7 +652,7 @@ h3 {
   margin: 8px 0;
 }
 .event-meta .q-icon {
-  color: #8e78c4;
+  color: #c478a1;
   font-size: 17px;
 }
 .availability {
@@ -744,18 +744,18 @@ h3 {
   font-size: 30px;
 }
 .demo-banner {
-  background: #0d2533;
-  border: 1px solid #184456;
-  color: #9dc9da;
+  background: #33260d;
+  border: 1px solid #564118;
+  color: #dac69d;
   font-size: 13px;
 }
 .notifications-page {
   max-width: 1000px;
 }
 .unread-badge {
-  color: #b59aff;
-  background: #211638;
-  border: 1px solid #3b2660;
+  color: #ff9ad0;
+  background: #381628;
+  border: 1px solid #602645;
   border-radius: 20px;
   padding: 7px 14px;
   font-size: 12px;
@@ -772,29 +772,29 @@ h3 {
   align-items: flex-start;
   gap: 20px;
   border: 1px solid var(--border);
-  background: #141026;
+  background: #26101c;
   border-radius: 20px;
   padding: 24px;
   margin-bottom: 16px;
 }
 .notification-card.cyan {
-  background: #0a202c;
+  background: #2c210a;
 }
 .notification-icon {
   width: 52px;
   min-width: 52px;
   height: 52px;
-  border: 1px solid #56357c;
+  border: 1px solid #7c355b;
   border-radius: 15px;
   display: grid;
   place-items: center;
-  color: #b598ff;
-  background: #201237;
+  color: #ff98cf;
+  background: #371226;
 }
 .cyan .notification-icon {
-  background: #082a38;
-  border-color: #1a4a5e;
-  color: #64def0;
+  background: #382808;
+  border-color: #5e471a;
+  color: #f0c164;
 }
 .notification-title {
   display: flex;
@@ -804,12 +804,12 @@ h3 {
   margin-bottom: 10px;
 }
 .notification-title h3 {
-  color: #b497ff;
+  color: #ff97ce;
   margin: 0;
   font-size: 18px;
 }
 .cyan .notification-title h3 {
-  color: #64dfef;
+  color: #efc164;
 }
 .notification-content {
   flex: 1;
@@ -836,7 +836,7 @@ h3 {
   opacity: 0.65;
 }
 .notification-card > .q-btn {
-  color: #bc9cff;
+  color: #ff9cd1;
 }
 .empty-notifications {
   padding: 22px;
@@ -870,7 +870,7 @@ h3 {
 .management-stats strong {
   font-size: 29px;
   line-height: 1.2;
-  color: #b59cff;
+  color: #ff9cd1;
 }
 .management-stats span {
   color: var(--muted);
@@ -893,11 +893,11 @@ h3 {
   width: 65px;
   height: 65px;
   min-width: 65px;
-  background: linear-gradient(135deg, #35205e, #0f3c50);
+  background: linear-gradient(135deg, #5e2041, #503a0f);
   border-radius: 15px;
   display: grid;
   place-items: center;
-  color: #ad9bff;
+  color: #ff9bd0;
 }
 .management-info {
   flex: 1;
@@ -1391,16 +1391,16 @@ h3 {
 /* Ajustes compartidos: se conservan las reglas móviles y los componentes Quasar. */
 body, .q-btn, .q-field, .q-dialog { font-family: "Outfit", Roboto, sans-serif; }
 h1, h2, h3, .brand { font-family: "Outfit", sans-serif; font-weight: 800; }
-.gradient-text { background-image: linear-gradient(105deg, #ac8cff, #64dcef); }
+.gradient-text { background-image: linear-gradient(105deg, #ff028e 0%, #fb3c4d 55%, #ffad00 100%); }
 .brand { font-size: 26px; letter-spacing: -.025em; }
 .main-toolbar { min-height: 78px; padding-inline: 30px; }
 .desktop-nav .q-btn { font-size: 16px; color: #97a4bb; }
 .profile-chip { min-height: 48px; }
 .profile-chip strong { font-size: 15px; }
-.profile-chip small { background: #261a42; border: 1px solid #452570; border-radius: 15px; padding: 1px 9px; }
+.profile-chip small { background: #421a2f; border: 1px solid #70254d; border-radius: 15px; padding: 1px 9px; }
 .header-actions > .q-btn--round { background: #151824; border: 1px solid var(--border); border-radius: 13px; }
 .login-layout { grid-template-columns: 59% 41%; }
-.login-brand-panel { background: radial-gradient(ellipse at 37% 38%, #32206055, transparent 52%), radial-gradient(ellipse at 75% 70%, #06374744, transparent 55%), #090f1e; }
+.login-brand-panel { background: radial-gradient(ellipse at 37% 38%, #60204255, transparent 52%), radial-gradient(ellipse at 75% 70%, #47310644, transparent 55%), #090f1e; }
 .login-brand-content .brand-mark { width: 100px; height: 100px; border-radius: 29px; }
 .login-brand-content h1 { font-size: clamp(40px, 4vw, 58px); margin-top: 31px; }
 .brand-description { font-size: 21px; line-height: 1.6; color: #8192ae; }
@@ -1411,7 +1411,7 @@ h1, h2, h3, .brand { font-family: "Outfit", sans-serif; font-weight: 800; }
 .login-form-content .form-stack { gap: 28px; }
 .login-form-content .q-field__control { height: 64px; }
 .login-form-content .primary-action { height: 58px; font-size: 18px; }
-.quick-access { margin-top: 30px; background: #15142b; border-color: #292044; padding: 22px 20px; }
+.quick-access { margin-top: 30px; background: #2b1420; border-color: #442033; padding: 22px 20px; }
 .quick-access .eyebrow { font-size: 12px; font-weight: 500; }
 .quick-access .q-btn { background: #202238; font-size: 14px; }
 .auth-link { font-size: 17px; margin-top: 30px; }
@@ -1419,7 +1419,7 @@ h1, h2, h3, .brand { font-family: "Outfit", sans-serif; font-weight: 800; }
 .register-heading h1 { font-size: 36px; }
 .register-heading .brand-mark { width: 76px; height: 76px; }
 .role-picker .q-btn { height: 116px; font-size: 17px; }
-.figma-home .hero { min-height: 575px; padding: 45px 35px 70px; justify-content: center; background: radial-gradient(ellipse at 68% 70%, #2c1d5a55, transparent 48%), radial-gradient(ellipse at 52% 80%, #06394b55, transparent 55%), linear-gradient(120deg, #0e0822, #08121f); }
+.figma-home .hero { min-height: 575px; padding: 45px 35px 70px; justify-content: center; background: radial-gradient(ellipse at 68% 70%, #5a1d3e55, transparent 48%), radial-gradient(ellipse at 52% 80%, #4b340655, transparent 55%), linear-gradient(120deg, #220816, #08121f); }
 .figma-home .hero-inner { max-width: 880px; width: 100%; }
 .figma-home .hero h1 { font-size: clamp(48px, 5.2vw, 74px); line-height: 1.1; margin: 30px 0; }
 .figma-home .hero p { font-size: 24px; line-height: 1.65; margin-bottom: 42px; }
@@ -1428,14 +1428,14 @@ h1, h2, h3, .brand { font-family: "Outfit", sans-serif; font-weight: 800; }
 .figma-home .hero-actions .q-btn--outline { background: #ffffff08; }
 .figma-stats { display: grid; grid-template-columns: repeat(4, 1fr); background: #0e1423; border-block: 1px solid var(--border); }
 .figma-stats > div { text-align: center; padding: 32px 18px; border-right: 1px solid var(--border); }
-.figma-stats strong { display: block; font-size: 38px; font-weight: 800; color: #aa8bff; }
+.figma-stats strong { display: block; font-size: 38px; font-weight: 800; color: #ff8bc9; }
 .figma-stats span { display: block; margin-top: 6px; color: #8d9ab2; font-size: 16px; }
 .home-sections { max-width: 1400px; }
 .home-sections h2 { font-size: 30px; }
 .home-categories, .upcoming-section { margin-top: 54px; }
 .category-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 23px; }
-.category-tiles .q-btn { min-height: 112px; color: #b59bff; background: #121629; }
-.category-tiles .q-btn:hover { background: #251b3e; }
+.category-tiles .q-btn { min-height: 112px; color: #ff9bd0; background: #121629; }
+.category-tiles .q-btn:hover { background: #3e1b2e; }
 .category-tiles strong { display: block; margin-top: 12px; font-size: 16px; }
 .event-card { border-radius: 14px; }
 .event-card h3 { font-size: 19px; letter-spacing: -.02em; }
@@ -1509,3 +1509,13 @@ a.profile-chip:hover { border-color: var(--q-secondary, #19c3b2); }
   .mobile-nav .q-btn { flex: 0 0 auto; }
 }
 .desktop-nav .q-btn { white-space: nowrap; }
+
+/* Logo EventosPeruIA (imagen + texto con los colores del logo) */
+.brand-logo-img { height: 42px; width: auto; display: block; }
+.brand-logo-img--compact { height: 80px; }
+.brand-text { font-weight: 800; letter-spacing: -0.5px; }
+.brand-text .t-eventos { color: #ffffff; }
+.brand-text .t-peru { background: linear-gradient(105deg, #ff028e, #fb3c4d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-text .t-ia { color: #ffad00; }
+.login-logo { margin: 0 0 8px; line-height: 0; }
+.login-logo img { width: min(340px, 80%); height: auto; }

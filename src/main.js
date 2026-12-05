@@ -14,8 +14,9 @@ createApp(App)
     config: {
       dark: true,
       brand: {
-        primary: "#8338ec",
-        secondary: "#58d8ed",
+        primary: "#ff028e",
+        secondary: "#ffad00",
+        accent: "#fb3c4d",
         positive: "#20d5ab",
         negative: "#ff728b",
         dark: "#101626",

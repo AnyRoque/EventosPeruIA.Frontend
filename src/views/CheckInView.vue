@@ -48,6 +48,6 @@ onBeforeUnmount(model.dispose);
 .event-context strong { font-size:21px; }.event-context p { margin:8px 0; }.event-context small { color:var(--muted); }
 .checkin-result { border:1px solid; border-radius:16px; padding:22px; overflow-wrap:anywhere; }.checkin-result h2 { margin-top:12px; }
 .allowed { border-color:#21ba85; background:#0b2927; }.rejected { border-color:#e76a89; background:#301723; }.uncertain { border-color:#e9b949; background:#302817; }
-.checkin-count { display:flex; align-items:baseline; gap:12px; margin-top:20px; }.checkin-count strong { font-size:60px; color:#a98dff; }.checkin-count span { font-size:24px; color:var(--muted); }
+.checkin-count { display:flex; align-items:baseline; gap:12px; margin-top:20px; }.checkin-count strong { font-size:60px; color:#ff8dca; }.checkin-count span { font-size:24px; color:var(--muted); }
 @media(max-width:850px) { .checkin-grid { grid-template-columns:1fr; }.checkin-card .q-card__section { padding:20px; } }
 </style>
