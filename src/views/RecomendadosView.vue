@@ -60,9 +60,9 @@ onBeforeUnmount(model.dispose);
 </script>
 <style scoped>
 .interest-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.interest-summary .q-chip { background: #211533 !important; color: #b59bff !important; }
-.recommendation-reason { border: 1px solid #164253; border-radius: 12px; background: #0b202f; padding: 14px; margin-top: 20px; }
-.recommendation-reason strong { color: #58d8ed; font-size: 14px; }
+.interest-summary .q-chip { background: #331525 !important; color: #ff9bd0 !important; }
+.recommendation-reason { border: 1px solid #533f16; border-radius: 12px; background: #0b202f; padding: 14px; margin-top: 20px; }
+.recommendation-reason strong { color: #edbb58; font-size: 14px; }
 .recommendation-reason p { color: #a6b5c9; font-size: 14px; margin: 8px 0 0; line-height: 1.5; }
 .interests-dialog { width: 560px; max-width: 94vw; background: #101626; border: 1px solid var(--border); border-radius: 20px; padding: 10px; }
 .interests-dialog h2 { font-size: 26px; margin: 0; }

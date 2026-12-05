@@ -198,8 +198,8 @@ onBeforeUnmount(() => { desmontado = true; reiniciar() })
 </script>
 <style scoped>
 .chat { width: 380px; max-width: 100vw; height: 600px; max-height: 85dvh; background: var(--surface); border: 1px solid var(--border); border-radius: 20px 0 0 20px; }
-.peruia-header, .peruia-launcher { background: linear-gradient(135deg, #8338ec, #149fca) !important; }
-.peruia-launcher { box-shadow: 0 8px 28px #8338ec44; }
+.peruia-header, .peruia-launcher { background: linear-gradient(135deg, #ec3898, #ca8d14) !important; }
+.peruia-launcher { box-shadow: 0 8px 28px #ec389844; }
 .evento-ia { border-radius: 10px; background: #0c1323; border-color: var(--border); }
 .evento-ia:hover, .evento-ia:focus-visible { border-color: var(--q-secondary); outline: none; }
 .chat :deep(.q-message-text-content) { overflow-wrap: anywhere; }
